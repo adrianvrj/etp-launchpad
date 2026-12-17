@@ -1,22 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (C) 2026 Adrián Vargas Rodríguez (@0xAdrianvrj)
-/// Launchpad v2. Same curve and launch options as v1, against STRK only, with one fee for every
-/// market and a graduated pool that never holds fees in the token waiting to be sold.
-///
-/// Every trade pays `FEE_BPS`. On the curve the fee is taken in STRK. In the graduated Ekubo pool
-/// buys pay it in STRK and sells in the token. Right after a trade, inside the same transaction,
-/// once the fees waiting in the position are worth `MIN_CONVERT_STRK`, this contract (the pool's
-/// extension) collects them, sells `ALPHA_BPS` of the token side for STRK in the same pool and
-/// keeps the rest in Ekubo Core under an owner nobody can act as, which takes it out of
-/// circulation. A conversion runs in its own call: if it fails, it is skipped and the trade
-/// stands. The protocol takes a fixed share of volume, set per market at
-/// launch; the rest goes to holders and the creator.
-///
-/// The liquidity is held directly in Ekubo Core, not through a Positions NFT, and there is no
-/// code path that removes it. The contract has no upgrade path. The admin can only gate new
-/// launches and curve buys, and change the treasury and the protocol share of future launches
-/// after a notice period. It cannot pause sells or the pool, move reserves or touch an existing
-/// market's fees.
+/// Launchpad v2: a bonding curve against STRK that graduates into an Ekubo pool whose extension
+/// is this contract. After a trade in that pool it collects the position's fees, sells part of
+/// the token side there and shares out the STRK. The liquidity cannot be removed and the
+/// contract cannot be upgraded.
 #[starknet::contract]
 pub mod LaunchpadV2 {
     use core::num::traits::Zero;
