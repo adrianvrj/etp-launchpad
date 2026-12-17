@@ -1,0 +1,60 @@
+Starkovia
+Copyright (C) 2026 Adrián Vargas Rodríguez
+
+Author: Adrián Vargas Rodríguez
+X:      https://x.com/0xAdrianvrj
+GitHub: https://github.com/adrianvrj
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License, version 3, as published by
+the Free Software Foundation (see LICENSE). It is distributed WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE GNU AGPL VERSION 3
+==========================================================
+
+These terms are added under section 7(b) of the GNU Affero General Public
+License, version 3, and apply to this program and to every work based on it.
+
+1. Author attribution. Any work based on this program, in whole or in part,
+   that is conveyed, or that users interact with remotely through a computer
+   network (including a website, web application or API), must preserve the
+   following author attribution, unchanged:
+
+       Built on code by Adrián Vargas Rodríguez (@0xAdrianvrj)
+
+   In a work with a user interface, the attribution must be displayed where
+   users can reasonably find it, such as a credits page, an "about" page or the
+   site footer, and in the same place and manner as any other credits or legal
+   notices the work displays. The handle should link to
+   https://x.com/0xAdrianvrj where the interface supports links.
+
+2. Notices in the source. The copyright notices, this NOTICE file and the
+   per-file license headers must be preserved in every copy of the source
+   code, modified or not.
+
+3. Modified versions must be marked as changed from the original, and must not
+   present themselves as the original work or as made or endorsed by the
+   author.
+
+Under section 7, these terms may not be removed from this program or from any
+work based on it.
+
+
+NAMES AND ARTWORK
+=================
+
+This license covers the source code. It grants no rights to the name
+"Starkovia", its emblem, wordmark, posters, pixel art or other artwork, which
+remain all rights reserved. Works based on this program must use their own
+name and branding.
+
+
+OTHER LICENSES
+==============
+
+Anyone who wants to use this program under different terms, for example
+without the attribution above or without publishing their source code, can
+ask the author for a separate commercial license.

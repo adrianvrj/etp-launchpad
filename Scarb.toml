@@ -1,0 +1,12 @@
+[package]
+name = "launchpad"
+version = "0.1.0"
+edition = "2024_07"
+license = "AGPL-3.0-only"
+authors = ["Adrián Vargas Rodríguez <https://x.com/0xAdrianvrj>"]
+
+[dependencies]
+starknet = "2.14.0"
+
+[[target.starknet-contract]]
+sierra = true
