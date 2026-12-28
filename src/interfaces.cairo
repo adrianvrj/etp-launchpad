@@ -211,6 +211,73 @@ pub trait ILaunchpadV2<T> {
     fn quote_token(self: @T) -> ContractAddress;
 }
 
+/// Launchpad v3: coins trade in their Ekubo pool from launch. What it shares with v1 and v2 has the
+/// same name and shape, so the order and lock contracts, the fee router and the site call it the
+/// same way; what only a curve needs (`sell`, `graduate`, pausing buys) is gone.
+#[starknet::interface]
+pub trait ILaunchpadV3<T> {
+    /// Launches a coin and opens its pool with the whole supply in it.
+    fn create_token(ref self: T, params: TokenParams) -> ContractAddress;
+    /// Buys from the coin's pool. The only way to buy in its first minute, with a surcharge that
+    /// falls to nothing; after it, a way to name a referrer.
+    fn buy(
+        ref self: T,
+        token: ContractAddress,
+        quote_in: u256,
+        min_tokens_out: u256,
+        referrer: ContractAddress,
+        deadline: u64,
+    ) -> u256;
+    fn claim_creator_fees(ref self: T, token: ContractAddress) -> u256;
+    fn release_vested(ref self: T, token: ContractAddress) -> u256;
+    fn vesting(self: @T, token: ContractAddress) -> Vesting;
+    fn fee_recipients(self: @T, token: ContractAddress) -> Array<FeeRecipient>;
+    fn claim_referrer_fees(ref self: T, quote: ContractAddress) -> u256;
+    fn withdraw_protocol_fees(ref self: T, quote: ContractAddress) -> u256;
+    fn harvest(ref self: T, token: ContractAddress) -> u256;
+
+    /// `completed` and `graduated` are always true, and `reserve` and `sold` 0.
+    fn market(self: @T, token: ContractAddress) -> Market;
+    /// What `buy` takes now, the pool's fee included, rounded up.
+    fn current_buy_fee_bps(self: @T, token: ContractAddress) -> u16;
+    fn quote_buy(self: @T, token: ContractAddress, quote_in: u256) -> u256;
+    fn creator_fees(self: @T, token: ContractAddress) -> u256;
+    fn referrer_fees(self: @T, referrer: ContractAddress, quote: ContractAddress) -> u256;
+    fn protocol_fees(self: @T, quote: ContractAddress) -> u256;
+    /// Unclaimed fees, which is all the STRK the launchpad holds.
+    fn liabilities(self: @T, quote: ContractAddress) -> u256;
+    fn registry(self: @T) -> ContractAddress;
+    fn pending_token_fees(self: @T, token: ContractAddress) -> u256;
+
+    fn set_registry(ref self: T, registry: ContractAddress);
+    fn set_creation_paused(ref self: T, paused: bool);
+    fn set_treasury(ref self: T, treasury: ContractAddress);
+    fn propose_exclusion(ref self: T, account: ContractAddress);
+    fn cancel_exclusion(ref self: T, account: ContractAddress);
+    fn apply_exclusion(ref self: T, token: ContractAddress, account: ContractAddress);
+    fn exclusion_ready_at(self: @T, account: ContractAddress) -> u64;
+    fn transfer_ownership(ref self: T, new_owner: ContractAddress);
+    fn accept_ownership(ref self: T);
+    fn owner(self: @T) -> ContractAddress;
+    fn pending_owner(self: @T) -> ContractAddress;
+    fn treasury(self: @T) -> ContractAddress;
+    fn creation_paused(self: @T) -> bool;
+    fn token_class_hash(self: @T) -> ClassHash;
+
+    fn protocol_bps(self: @T, token: ContractAddress) -> u16;
+    fn launch_protocol_bps(self: @T) -> u16;
+    fn propose_protocol_bps(ref self: T, bps: u16);
+    fn apply_protocol_bps(ref self: T);
+    fn pending_protocol_bps(self: @T) -> (u16, u64);
+    fn apply_treasury(ref self: T);
+    fn pending_treasury(self: @T) -> (ContractAddress, u64);
+    fn pool(self: @T, token: ContractAddress) -> (crate::ekubo::PoolKey, crate::ekubo::Bounds);
+    fn burned(self: @T, token: ContractAddress) -> u256;
+    /// Converts and shares a pool's fees. Only this contract calls it, after a trade.
+    fn convert(ref self: T, token: ContractAddress);
+    fn quote_token(self: @T) -> ContractAddress;
+}
+
 #[derive(Copy, Drop, Serde, starknet::Store)]
 pub struct QuoteConfig {
     pub enabled: bool,

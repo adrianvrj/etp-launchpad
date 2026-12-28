@@ -4,5 +4,6 @@ pub mod ekubo;
 pub mod ekubo_math;
 pub mod interfaces;
 pub mod launchpad_v2;
+pub mod launchpad_v3;
 pub mod math;
 pub mod token;

@@ -93,6 +93,24 @@ pub trait IExtensionV2<T> {
     );
 }
 
+/// The hooks launchpad v3 answers. Core calls none of them about the extension's own actions.
+#[starknet::interface]
+pub trait IExtensionV3<T> {
+    fn before_initialize_pool(
+        ref self: T, caller: ContractAddress, pool_key: PoolKey, initial_tick: i129,
+    );
+    fn before_update_position(
+        ref self: T, caller: ContractAddress, pool_key: PoolKey, params: UpdatePositionParameters,
+    );
+    fn after_swap(
+        ref self: T,
+        caller: ContractAddress,
+        pool_key: PoolKey,
+        params: SwapParameters,
+        delta: Delta,
+    );
+}
+
 #[starknet::interface]
 pub trait IPositions<T> {
     /// Deposits the tokens already sent to Positions. The NFT goes to the caller.
